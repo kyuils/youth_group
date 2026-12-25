@@ -394,7 +394,7 @@ function handleGetNewcomers(body) {
   // R3 중복 정리: 같은 id가 이미 실제 반(반≠새가족)의 활성 학생으로 존재하면 활성 새가족 목록에서 제외.
   //   - 등반자는 graduatedOn으로 이미 제외되므로 영향 없음(이 필터는 등반자-안전).
   //   - pre-v1.4 새가족은 원본 반='새가족' 행만 있어 제외되지 않음(보호).
-  //   - 윤현성처럼 새가족부+실제반에 동시 존재하는 중복은 배포 즉시 활성 목록에서 사라진다(시트 조작 불필요).
+  //   - 학생B처럼 새가족부+실제반에 동시 존재하는 중복은 배포 즉시 활성 목록에서 사라진다(시트 조작 불필요).
   const minList = loadStudentsMin_();
   const realClassIds = new Set(
     minList
