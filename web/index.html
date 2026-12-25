@@ -1043,7 +1043,7 @@
       return titleName ? `${roleName} · ${titleName}` : roleName;
     }
 
-    // 반(교사) 표기 통일: '황규일 반' → '황규일교사 반' (#9). 빈 값은 빈 문자열.
+    // 반(교사) 표기 통일: '○○○ 반' → '○○○교사 반' (#9). 빈 값은 빈 문자열.
     function classLabel(teacher) {
       const t = String(teacher || '').trim();
       return t ? t + '교사 반' : '';

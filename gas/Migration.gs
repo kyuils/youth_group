@@ -138,7 +138,7 @@ function migration_v14_prayer_answered() {
 // ============================================================
 // v1.5 마이그레이션 — 새가족부 중복(orphan) 정리 (R3, 선택)
 //   새가족부에 active=TRUE로 남아있으나 이미 실제 반(반≠새가족)의 학생으로도 존재하고,
-//   '등반일'이 비어있는(=정상 등반 경로가 아닌) 행을 비활성화한다. (예: 윤현성)
+//   '등반일'이 비어있는(=정상 등반 경로가 아닌) 행을 비활성화한다. (예: 학생B)
 //   ⚠ 가드: 등반일이 있는 정상 등반자는 절대 건드리지 않는다(등반 이력 보존).
 //   참고: 앱의 handleGetNewcomers dedup이 표시는 이미 처리하므로, 이 마이그레이션은
 //        시트 데이터까지 영구 정리하고 싶을 때만 실행하는 선택 사항이다.
@@ -189,13 +189,14 @@ function migration_v11_set_roles() {
   const ss = getSpreadsheet_();
   const teachers = ss.getSheetByName(SHEET_NAMES.TEACHERS);
   const data = teachers.getDataRange().getValues();
+  // 공개 저장소라 실명을 가렸다. 다시 실행할 때는 Apps Script 편집기에서만 실제 이름으로 바꾼다.
   const updates = {
-    '황규일': {role: 'admin', title: 'dev'},
-    '김지헌': {role: 'admin', title: 'pastor'},
-    '최용수': {role: 'admin', title: 'head'},
-    '임성희': {role: 'admin', title: 'head'},
-    '곽조경': {role: 'admin', title: 'head'},
-    '윤희윤': {role: 'newcomer_staff', title: 'newcomer_lead'},
+    '교사A': {role: 'admin', title: 'dev'},
+    '교사F': {role: 'admin', title: 'pastor'},
+    '교사B': {role: 'admin', title: 'head'},
+    '교사C': {role: 'admin', title: 'head'},
+    '교사D': {role: 'admin', title: 'head'},
+    '교사E': {role: 'newcomer_staff', title: 'newcomer_lead'},
   };
   let changed = 0;
   for (let i = 1; i < data.length; i++) {
